@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity, Alert } f
 import { useStore } from '../../store/useStore';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useAppScreenInsets } from '../../hooks/useAppScreenInsets';
+import { dropShadow } from '../../utils/boxShadow';
 import { useRouter } from 'expo-router';
 import {
   Moon,
@@ -194,10 +195,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
     marginBottom: 8,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
+    boxShadow: dropShadow('#0f172a', 0.04, 0, 3, 8),
     elevation: 2,
   },
   settingRow: {

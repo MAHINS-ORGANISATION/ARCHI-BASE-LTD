@@ -7,15 +7,11 @@ import {
   TouchableOpacity,
   Alert,
   Linking,
-  Platform,
-  LayoutAnimation,
-  UIManager,
 } from 'react-native';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useAppScreenInsets } from '../../hooks/useAppScreenInsets';
+import { dropShadow } from '../../utils/boxShadow';
 import {
-  MapPin,
-  Phone,
   Mail,
   ExternalLink,
   Clock,
@@ -49,10 +45,6 @@ const FAQ_ITEMS = [
   },
 ];
 
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
-
 export default function Contact() {
   const { drawerScrollEnd } = useAppScreenInsets();
   const t = useAppTheme();
@@ -69,30 +61,13 @@ export default function Contact() {
   } = t;
 
   const toggleFaq = (index: number) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setExpandedFaq((prev) => (prev === index ? null : index));
-  };
-
-  const handleCall = () => {
-    Linking.openURL('tel:+18001234567').catch(() =>
-      Alert.alert('Error', 'Unable to open phone dialer.')
-    );
   };
 
   const handleEmail = () => {
     Linking.openURL(`mailto:${CONTACT_EMAIL}`).catch(() =>
       Alert.alert('Error', 'Unable to open email client.')
     );
-  };
-
-  const openMaps = () => {
-    const q = encodeURIComponent('123 Tech Boulevard, Innovation City, TX 75001');
-    const url = Platform.select({
-      ios: `maps:0,0?q=${q}`,
-      android: `geo:0,0?q=${q}`,
-      default: `https://www.google.com/maps/search/?api=1&query=${q}`,
-    });
-    if (url) Linking.openURL(url).catch(() => {});
   };
 
   return (
@@ -105,44 +80,12 @@ export default function Contact() {
         <View style={styles.header}>
           <Text style={[styles.title, { color: textColor }]}>Get in Touch</Text>
           <Text style={[styles.subtitle, { color: mutedColor }]}>
-            We are here to help with your data processing and hosting needs. Reach out by email, phone,
-            or visit our headquarters—tap any card below to open maps, dial, or compose an email.
+            We are here to help with your data processing and hosting needs. Tap the email card below
+            to compose a message in your mail app.
           </Text>
         </View>
 
         <View style={styles.cardsContainer}>
-          <TouchableOpacity
-            style={[styles.contactCard, { backgroundColor: surfaceColor, borderColor }]}
-            activeOpacity={0.7}
-            onPress={openMaps}
-          >
-            <View style={[styles.iconCircle, { backgroundColor: '#4F46E515' }]}>
-              <MapPin color="#4F46E5" size={22} />
-            </View>
-            <View style={styles.cardText}>
-              <Text style={[styles.cardTitle, { color: textColor }]}>Headquarters</Text>
-              <Text style={[styles.cardDesc, { color: mutedColor }]}>
-                123 Tech Boulevard, Innovation City, TX 75001
-              </Text>
-            </View>
-            <ExternalLink color={mutedColor} size={16} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.contactCard, { backgroundColor: surfaceColor, borderColor }]}
-            activeOpacity={0.7}
-            onPress={handleCall}
-          >
-            <View style={[styles.iconCircle, { backgroundColor: '#10B98115' }]}>
-              <Phone color="#10B981" size={22} />
-            </View>
-            <View style={styles.cardText}>
-              <Text style={[styles.cardTitle, { color: textColor }]}>Phone</Text>
-              <Text style={[styles.cardDesc, { color: mutedColor }]}>+1 (800) 123-4567</Text>
-            </View>
-            <ExternalLink color={mutedColor} size={16} />
-          </TouchableOpacity>
-
           <TouchableOpacity
             style={[styles.contactCard, { backgroundColor: surfaceColor, borderColor }]}
             activeOpacity={0.7}
@@ -235,10 +178,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     marginBottom: 12,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
+    boxShadow: dropShadow('#0f172a', 0.05, 0, 3, 10),
     elevation: 2,
   },
   hoursCard: {
@@ -248,10 +188,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     marginBottom: 12,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    boxShadow: dropShadow('#0f172a', 0.06, 0, 4, 12),
     elevation: 3,
   },
   hoursBody: { flex: 1, paddingLeft: 2 },
@@ -290,10 +227,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 18,
     marginBottom: 10,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
+    boxShadow: dropShadow('#0f172a', 0.04, 0, 2, 8),
     elevation: 2,
   },
   faqRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },

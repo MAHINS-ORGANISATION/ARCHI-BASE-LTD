@@ -7,6 +7,7 @@ import { useAppScreenInsets } from '../../../hooks/useAppScreenInsets';
 import { useRouter } from 'expo-router';
 import { ArrowRight, Check, ShoppingCart } from 'lucide-react-native';
 import { SERVICE_CATALOG } from '../../../constants/catalog';
+import { dropShadow } from '../../../utils/boxShadow';
 
 export default function Services() {
   const { tabScrollEnd } = useAppScreenInsets();
@@ -108,10 +109,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     overflow: 'hidden',
     borderWidth: 1,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.09,
-    shadowRadius: 20,
+    boxShadow: dropShadow('#0f172a', 0.09, 0, 10, 20),
     elevation: 5,
   },
   cardPress: {},

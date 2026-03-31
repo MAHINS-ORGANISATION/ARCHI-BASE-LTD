@@ -1,4 +1,5 @@
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { dropShadow } from '../utils/boxShadow';
 import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 import { useAppTheme } from '@/hooks/useAppTheme';
@@ -34,13 +35,8 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: 999,
     borderWidth: 1,
+    boxShadow: dropShadow('#000', 0.06, 0, 1, 4),
     ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.06,
-        shadowRadius: 4,
-      },
       android: { elevation: 2 },
       default: {},
     }),

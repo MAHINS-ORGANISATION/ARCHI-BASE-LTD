@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, LayoutAnimation, Platform, UIManager } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
+import { dropShadow } from '../../../utils/boxShadow';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useAppScreenInsets } from '../../../hooks/useAppScreenInsets';
 import { ChevronDown, ChevronUp, Clock } from 'lucide-react-native';
-
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
 
 type BlogPost = {
   id: string;
@@ -72,7 +69,6 @@ export default function Blog() {
   } = t;
 
   const toggleExpand = (id: string) => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
@@ -145,10 +141,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     marginBottom: 18,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.07,
-    shadowRadius: 16,
+    boxShadow: dropShadow('#0f172a', 0.07, 0, 6, 16),
     elevation: 4,
   },
   image: { width: '100%', height: 180 },

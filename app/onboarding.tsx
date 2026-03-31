@@ -18,6 +18,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as Haptics from 'expo-haptics';
 import { useStore } from '../store/useStore';
 import { useAppTheme } from '../hooks/useAppTheme';
+import { dropShadow } from '../utils/boxShadow';
 import { ChevronRight } from 'lucide-react-native';
 
 type Slide = {
@@ -312,10 +313,7 @@ const styles = StyleSheet.create({
       },
       default: {
         elevation: 8,
-        shadowColor: '#0f172a',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.12,
-        shadowRadius: 24,
+        boxShadow: dropShadow('#0f172a', 0.12, 0, 8, 24),
       },
     }),
   },
@@ -329,10 +327,7 @@ const styles = StyleSheet.create({
       },
       default: {
         elevation: 4,
-        shadowColor: '#0f172a',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 16,
+        boxShadow: dropShadow('#0f172a', 0.06, 0, 2, 16),
       },
     }),
   },

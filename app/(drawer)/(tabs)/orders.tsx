@@ -14,6 +14,7 @@ import { useRouter } from 'expo-router';
 import { useStore } from '../../../store/useStore';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { getCatalogEntry } from '../../../constants/catalog';
+import { dropShadow } from '../../../utils/boxShadow';
 import {
   buildOrderConfirmationHtml,
   formatPdfLocaleDateTime,
@@ -280,10 +281,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     marginBottom: 14,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    boxShadow: dropShadow('#0f172a', 0.06, 0, 4, 12),
     elevation: 3,
   },
   lineImage: { width: 108, height: 108 },

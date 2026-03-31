@@ -47,7 +47,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'ARCHI BASE LTD',
           tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
         }}
       />

@@ -1,6 +1,6 @@
 /**
  * Single source of truth for products & services (catalog + detail screens).
- * Each catalog entry uses a unique local image asset (no file reuse across items).
+ * Each entry has its own asset file; images are chosen to match title/theme (see downloadImages.js).
  */
 
 export type CatalogKind = 'product' | 'service';

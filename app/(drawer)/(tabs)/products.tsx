@@ -6,6 +6,7 @@ import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useAppScreenInsets } from '../../../hooks/useAppScreenInsets';
 import { useRouter } from 'expo-router';
 import { PRODUCT_CATALOG } from '../../../constants/catalog';
+import { dropShadow } from '../../../utils/boxShadow';
 import { Check, ShoppingCart } from 'lucide-react-native';
 
 const GAP = 14;
@@ -115,10 +116,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
     borderWidth: 1,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
+    boxShadow: dropShadow('#0f172a', 0.08, 0, 8, 16),
     elevation: 4,
   },
   cardPress: {},

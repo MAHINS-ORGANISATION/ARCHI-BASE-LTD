@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getCatalogEntry, type CatalogKind } from '../constants/catalog';
 import { buildOrderConfirmationHtml, formatPdfLocaleDateTime, generateOrderReference } from '../utils/pdfHtml';
 import { presentOrderPdf } from '../utils/pdfPrint';
+import { dropShadow } from '../utils/boxShadow';
 
 /** Space reserved for the fixed bottom action bar + safe area. */
 const BOTTOM_ACTION_RESERVE = 148;
@@ -201,10 +202,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 30,
     elevation: 24,
     zIndex: 100,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
+    boxShadow: dropShadow('#000', 0.12, 0, -4, 12),
   },
   cartButton: {
     flexDirection: 'row',

@@ -21,7 +21,8 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
+# debug / local logs (avoid committing paths or host info)
+*.log
 npm-debug.*
 yarn-debug.*
 yarn-error.*

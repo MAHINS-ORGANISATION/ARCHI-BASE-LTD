@@ -3,6 +3,7 @@ import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
 import type { DrawerContentComponentProps } from '@react-navigation/drawer';
 import { CommonActions, DrawerActions, useLinkBuilder } from '@react-navigation/native';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useStore } from '../../store/useStore';
@@ -10,6 +11,7 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { Home, User, Settings, Shield, Info, Send, ChevronRight } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { DrawerReturnButton } from '../../components/DrawerReturnButton';
+import { dropShadow } from '../../utils/boxShadow';
 
 const DRAWER_HEADER_TITLES: Record<string, string> = {
   profile: 'My Profile',
@@ -118,6 +120,7 @@ function DrawerRoutesList(props: DrawerContentComponentProps) {
 }
 
 function CustomDrawerContent(props: DrawerContentComponentProps) {
+  const insets = useSafeAreaInsets();
   const profile = useStore((s) => s.profile);
   const router = useRouter();
   const t = useAppTheme();
@@ -126,8 +129,8 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
 
   return (
     <View style={{ flex: 1, backgroundColor: bgColor }}>
-      <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
-        <View style={styles.header}>
+      <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0, paddingBottom: 8 }}>
+        <View style={[styles.header, { paddingTop: insets.top, backgroundColor: '#040d18' }]}>
           <LinearGradient
             colors={['#040d18', '#071a2e', '#0A2540', '#0c3350']}
             locations={[0, 0.28, 0.62, 1]}
@@ -186,7 +189,15 @@ function CustomDrawerContent(props: DrawerContentComponentProps) {
           <DrawerRoutesList {...props} />
         </View>
       </DrawerContentScrollView>
-      <View style={[styles.footer, { borderTopColor: t.drawerFooterBorder }]}>
+      <View
+        style={[
+          styles.footer,
+          {
+            borderTopColor: t.drawerFooterBorder,
+            paddingBottom: Math.max(16, insets.bottom + 10),
+          },
+        ]}
+      >
         <Text style={[styles.footerText, { color: mutedColor }]}>
           ARCHI BASE LTD {'\u00A9'} 2026
         </Text>
@@ -315,13 +326,8 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 22,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255,255,255,0.14)',
+    boxShadow: dropShadow('#000', 0.28, 0, 12, 16),
     ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 12 },
-        shadowOpacity: 0.28,
-        shadowRadius: 16,
-      },
       android: { elevation: 10 },
       default: {},
     }),
@@ -341,7 +347,7 @@ const styles = StyleSheet.create({
   logoColumn: {
     width: '100%',
     paddingHorizontal: 10,
-    paddingTop: 22,
+    paddingTop: 14,
     paddingBottom: 6,
     minHeight: 168,
     justifyContent: 'center',
@@ -355,13 +361,8 @@ const styles = StyleSheet.create({
     maxHeight: 168,
     justifyContent: 'center',
     alignItems: 'center',
+    boxShadow: dropShadow('#000', 0.45, 0, 12, 22),
     ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 12 },
-        shadowOpacity: 0.45,
-        shadowRadius: 22,
-      },
       android: { elevation: 10 },
       default: {},
     }),
@@ -402,13 +403,8 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.32)',
+    boxShadow: dropShadow('#000', 0.2, 0, 4, 10),
     ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
-        shadowRadius: 10,
-      },
       android: { elevation: 3 },
       default: {},
     }),
@@ -437,7 +433,8 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   footer: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 16,
     borderTopWidth: 1,
     alignItems: 'center',
   },

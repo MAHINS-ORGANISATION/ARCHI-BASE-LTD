@@ -13,6 +13,11 @@ module.exports = {
   scheme: 'baseonix',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
+  extra: {
+    eas: {
+      projectId: 'a760bfeb-6ae1-4742-9d35-186341629451',
+    },
+  },
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.archibaseltd.baseonix',

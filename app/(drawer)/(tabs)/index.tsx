@@ -14,12 +14,14 @@ import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useAppScreenInsets } from '../../../hooks/useAppScreenInsets';
 import { useRouter } from 'expo-router';
 import { PRODUCT_CATALOG, SERVICE_CATALOG } from '../../../constants/catalog';
+import { dropShadow } from '../../../utils/boxShadow';
 import {
   Database,
   Cloud,
   ShieldCheck,
   Zap,
   ArrowRight,
+  ChevronRight,
   Check,
   ShoppingCart,
   TrendingUp,
@@ -29,10 +31,38 @@ import {
 } from 'lucide-react-native';
 
 const QUICK_ACTIONS = [
-  { id: '1', title: 'Data Processing', icon: Database, color: '#4F46E5', tab: 'services' as const },
-  { id: '2', title: 'Cloud Hosting', icon: Cloud, color: '#0EA5E9', tab: 'services' as const },
-  { id: '3', title: 'Security', icon: ShieldCheck, color: '#10B981', tab: 'services' as const },
-  { id: '4', title: 'Analytics', icon: Zap, color: '#F59E0B', tab: 'products' as const },
+  {
+    id: '1',
+    title: 'Data Processing',
+    subtitle: 'Pipelines & services',
+    icon: Database,
+    color: '#4F46E5',
+    tab: 'services' as const,
+  },
+  {
+    id: '2',
+    title: 'Cloud Hosting',
+    subtitle: 'Infrastructure',
+    icon: Cloud,
+    color: '#0EA5E9',
+    tab: 'services' as const,
+  },
+  {
+    id: '3',
+    title: 'Security',
+    subtitle: 'Audits & posture',
+    icon: ShieldCheck,
+    color: '#10B981',
+    tab: 'services' as const,
+  },
+  {
+    id: '4',
+    title: 'Analytics',
+    subtitle: 'Products & tools',
+    icon: Zap,
+    color: '#F59E0B',
+    tab: 'products' as const,
+  },
 ];
 
 const STATS = [
@@ -60,7 +90,9 @@ function getGreeting(): string {
 export default function HomePage() {
   const { width } = useWindowDimensions();
   const { tabScrollEnd } = useAppScreenInsets();
-  const quickCardW = Math.min((width - 50) / 2, 200);
+  const quickPad = 20;
+  const quickGap = 12;
+  const quickCardW = (width - quickPad * 2 - quickGap) / 2;
   const t = useAppTheme();
   const profile = useStore((s) => s.profile);
   const cartLines = useStore((s) => s.cartLines);
@@ -143,22 +175,46 @@ export default function HomePage() {
 
       {/* Quick Actions */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: textColor }]}>Quick Actions</Text>
-        <View style={styles.quickActionsGrid}>
+        <View style={styles.quickHeader}>
+          <Text style={[styles.quickKicker, { color: mutedColor }]}>Shortcuts</Text>
+          <Text style={[styles.quickSectionTitle, { color: textColor }]}>Quick Actions</Text>
+          <Text style={[styles.quickIntro, { color: mutedColor }]}>
+            Jump to services and products in one tap.
+          </Text>
+        </View>
+        <View style={[styles.quickActionsGrid, { paddingHorizontal: quickPad, gap: quickGap }]}>
           {QUICK_ACTIONS.map((action) => {
             const Icon = action.icon;
             return (
-              <TouchableOpacity
+              <Pressable
                 key={action.id}
-                style={[styles.actionCard, { backgroundColor: surfaceColor, borderColor, width: quickCardW }]}
+                style={({ pressed }) => [
+                  styles.quickActionCard,
+                  {
+                    backgroundColor: surfaceColor,
+                    borderColor,
+                    width: quickCardW,
+                    borderLeftColor: action.color,
+                    opacity: pressed ? 0.92 : 1,
+                  },
+                ]}
                 onPress={() => router.push(`/(drawer)/(tabs)/${action.tab}`)}
-                activeOpacity={0.7}
               >
-                <View style={[styles.iconCircle, { backgroundColor: action.color + '15' }]}>
-                  <Icon color={action.color} size={26} />
+                <View style={[styles.quickIconWrap, { backgroundColor: action.color + '18' }]}>
+                  <Icon color={action.color} size={22} strokeWidth={2.25} />
                 </View>
-                <Text style={[styles.actionTitle, { color: textColor }]}>{action.title}</Text>
-              </TouchableOpacity>
+                <View style={styles.quickTextBlock}>
+                  <Text style={[styles.quickActionTitle, { color: textColor }]} numberOfLines={2}>
+                    {action.title}
+                  </Text>
+                  <Text style={[styles.quickActionSubtitle, { color: mutedColor }]} numberOfLines={2}>
+                    {action.subtitle}
+                  </Text>
+                </View>
+                <View style={styles.quickChevron}>
+                  <ChevronRight color={mutedColor} size={18} />
+                </View>
+              </Pressable>
             );
           })}
         </View>
@@ -360,10 +416,7 @@ const styles = StyleSheet.create({
     height: 210,
     justifyContent: 'flex-end',
     elevation: 10,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.15,
-    shadowRadius: 24,
+    boxShadow: dropShadow('#0f172a', 0.15, 0, 10, 24),
   },
   heroOverlay: {
     ...StyleSheet.absoluteFillObject,
@@ -418,10 +471,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     marginRight: 12,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
+    boxShadow: dropShadow('#0f172a', 0.05, 0, 4, 10),
     elevation: 2,
   },
   statIcon: {
@@ -435,33 +485,59 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 18, fontWeight: '800', marginBottom: 2 },
   statLabel: { fontSize: 11, fontWeight: '600' },
 
+  quickHeader: {
+    paddingHorizontal: 20,
+    marginBottom: 14,
+  },
+  quickKicker: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+    marginBottom: 6,
+  },
+  quickSectionTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: -0.35,
+    marginBottom: 6,
+  },
+  quickIntro: { fontSize: 14, lineHeight: 20, fontWeight: '500' },
+
   quickActionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingHorizontal: 15,
-    justifyContent: 'space-between',
   },
-  actionCard: {
-    padding: 18,
-    borderRadius: 20,
-    marginBottom: 14,
+  quickActionCard: {
+    flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 12,
-    elevation: 2,
-  },
-  iconCircle: {
-    width: 52,
-    height: 52,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    paddingRight: 10,
     borderRadius: 18,
+    borderWidth: 1,
+    borderLeftWidth: 4,
+    boxShadow: dropShadow('#0f172a', 0.06, 0, 4, 14),
+    elevation: 3,
+  },
+  quickIconWrap: {
+    width: 46,
+    height: 46,
+    borderRadius: 15,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginRight: 12,
   },
-  actionTitle: { fontSize: 13, fontWeight: '700', textAlign: 'center' },
+  quickTextBlock: { flex: 1, minWidth: 0 },
+  quickActionTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+    letterSpacing: -0.2,
+    marginBottom: 3,
+    lineHeight: 18,
+  },
+  quickActionSubtitle: { fontSize: 12, fontWeight: '600', lineHeight: 16 },
+  quickChevron: { opacity: 0.4, marginLeft: 4 },
 
   horizontalScroll: { paddingHorizontal: 20 },
 
@@ -471,10 +547,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     marginRight: 14,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
+    boxShadow: dropShadow('#0f172a', 0.08, 0, 6, 16),
     elevation: 4,
   },
   serviceImage: { width: '100%', height: 140 },
@@ -488,10 +561,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     marginRight: 12,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    boxShadow: dropShadow('#0f172a', 0.06, 0, 4, 12),
     elevation: 3,
   },
   productImage: { width: '100%', height: 110 },
@@ -545,10 +615,7 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: 'flex-end',
     elevation: 8,
-    shadowColor: '#0f172a',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 20,
+    boxShadow: dropShadow('#0f172a', 0.12, 0, 8, 20),
   },
   ctaOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(10,37,64,0.65)' },
   ctaContent: { padding: 24, zIndex: 1 },
