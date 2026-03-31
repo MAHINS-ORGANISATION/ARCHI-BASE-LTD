@@ -1,0 +1,24 @@
+# IDE / editor — avoid leaking local tooling into EAS upload archive
+.cursor/
+**/.cursor/**
+.vscode/
+**/.vscode/**
+**/*.sock
+
+# OS / secrets
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local caches (EAS runs fresh install; not needed in tarball)
+.expo/
+**/.cache/**
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Optional: keep upload smaller (remove if your workflow needs these in the archive)
+EAS_BUILD_ERRORS.md
